@@ -1,0 +1,6 @@
+gcp-service-account.json
+.env
+.streamlit/secrets.toml
+lead_*.json
+__pycache__/
+*.pyc
