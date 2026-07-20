@@ -97,13 +97,15 @@ def append_row(svc, lead, sdr, hubspot_link):
         hubspot_link,
         lead.get("source", "hello@ email"),
         sdr,
-        "", "", "",  # Calls, Emails, Voicemail
-        "", "",      # Text, Collaterals
-        lead.get("notes", ""),
+        "", "", "",                      # H: Calls, I: Emails, J: Voicemail
+        "", "",                          # K: Text, L: L-in
+        "",                              # M: Collaterals
+        lead.get("notes", ""),           # N: Notes
+        "",                              # O: SDR Notes
     ]
     svc.spreadsheets().values().append(
         spreadsheetId=SHEET_ID,
-        range=f"'{SHEET_TAB}'!A2:M",
+        range=f"'{SHEET_TAB}'!A2:O",
         valueInputOption="RAW",
         insertDataOption="INSERT_ROWS",
         body={"values": [row]},
